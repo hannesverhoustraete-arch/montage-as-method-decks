@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Creative Decks — Black (v2)</title>
+  <style>
+    :root { --bg:#0a0a0a; --fg:#eaeaea; --muted:#9a9a9a; --card:#101010; --border:#2a2a2a; }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);
+         font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    header{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.7);
+           border-bottom:1px solid var(--border);padding:12px}
+    h1{margin:0;font-size:16px;font-weight:600}
+    main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+    .tab{appearance:none;border:1px solid var(--border);background:#141414;color:var(--fg);
+         padding:8px 12px;border-radius:10px;font-size:14px;cursor:pointer}
+    .tab.active{border-color:#6b7280;background:#191919}
+    .tab:hover{border-color:var(--muted)}
+    .card{border:1px solid var(--border);background:var(--card);border-radius:16px;min-height:40vh;
+          display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;
+          box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .line{font-size:34px;line-height:1.3}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+    button.ctrl{appearance:none;border:1px solid var(--border);background:#141414;color:var(--fg);
+                padding:10px 14px;border-radius:12px;cursor:pointer;font-size:14px}
+    button.ctrl:hover{border-color:var(--muted)}
+    .meta{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
+    .all{margin-top:18px;display:none}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .it{border:1px solid var(--border);background:#181818;border-radius:12px;padding:14px;min-height:100px;display:flex;align-items:center}
+    @media(max-width:640px){ .line{font-size:24px} .card{min-height:30vh;padding:24px} }
+    @media print{header,.tabs,.controls,.meta{display:none}.card{border:1px solid #bbb;background:#fff;color:#000;box-shadow:none}}
+  </style>
+</head>
+<body>
+  <header><h1>Creative Decks — Black (v2)</h1></header>
+  <main>
+    <div class="tabs" id="tabs"></div>
+    <div class="card"><div id="cardText" class="line">Choose a deck, then press Space or Draw.</div></div>
+    <div class="controls">
+      <button class="ctrl" id="draw">Draw</button>
+      <button class="ctrl" id="reshuffle">Reshuffle</button>
+      <button class="ctrl" id="seeAll">See All</button>
+      <button class="ctrl" id="print">Print</button>
+    </div>
+    <div class="meta" id="status">No deck selected.</div>
+    <section class="all" id="allWrap"><div class="grid" id="allGrid"></div></section>
+  </main>
+  <script>
+    const decks = {
+      "Oblique Strategies": [
+        "Abandon normal instruments","Accept advice","Accretion","A line has two sides",
+        "Allow an easement (an easement is the abandonment of a stricture)",
+        "Are there sections? Consider transitions","Ask people to work against their better judgment",
+        "Ask your body","Assemble some of the instruments in a group and treat the group",
+        "Balance the consistency principle with the inconsistency principle","Be dirty","Breathe more deeply",
+        "Bridges -build -burn","Cascades","Change instrument roles",
+        "Change nothing and continue with immaculate consistency","Children's voices -speaking -singing",
+        "Cluster analysis","Consider different fading systems","Consult other sources -promising -unpromising",
+        "Convert a melodic element into a rhythmic element","Courage!","Cut a vital connection","Decorate, decorate",
+        "Define an area as 'safe' and use it as an anchor","Destroy -nothing -the most important thing",
+        "Discard an axiom","Disconnect from desire","Discover the recipes you are using and abandon them",
+        "Distorting time","Do nothing for as long as possible","Don't be afraid of things because they're easy to do",
+        "Don't be frightened of cliches","Don't be frightened to display your talents","Don't break the silence",
+        "Don't stress one thing more than another","Do something boring","Do the washing up","Do the words need changing?",
+        "Do we need holes?","Emphasize differences","Emphasize repetitions","Emphasize the flaws",
+        "Faced with a choice, do both (given by Dieter Roth)","Feedback recordings into an acoustic situation",
+        "Fill every beat with something","Get your neck massaged","Ghost echoes","Give the game away",
+        "Give way to your worst impulse","Go slowly all the way round the outside",
+        "Honor thy error as a hidden intention","How would you have done it?",
+        "Humanize something free of error","Imagine the music as a moving chain or caterpillar",
+        "Imagine the music as a set of disconnected events","Infinitesimal gradations",
+        "Intentions -credibility of -nobility of -humility of","Into the impossible","Is it finished?",
+        "Is there something missing?","Is the tuning appropriate?","Just carry on",
+        "Left channel, right channel, center channel",
+        "Listen in total darkness, or in a very large room, very quietly","Listen to the quiet voice",
+        "Look at a very small object; look at its center","Look at the order in which you do things",
+        "Look closely at the most embarrassing details and amplify them",
+        "Lowest common denominator check -single beat -single note -single riff",
+        "Make a blank valuable by putting it in an exquisite frame",
+        "Make an exhaustive list of everything you might do and do the last thing on the list",
+        "Make a sudden, destructive, unpredictable action; incorporate","Mechanicalize something idiosyncratic",
+        "Mute and continue","Only one element of each kind","(Organic) machinery","Overtly resist change","Put in earplugs",
+        "Remember those quiet evenings","Remove ambiguities and convert to specifics",
+        "Remove specifics and convert to ambiguities","Repetition is a form of change","Reverse","Short circuit",
+        "Improve his virility shovels them straight into his lap)","Shut the door and listen from outside",
+        "Simple subtraction","Spectrum analysis","Take a break",
+        "Take away the elements in order of apparent non-importance",
+        "Tape your mouth (given by Ritva Saarikko)","The inconsistency principle","The tape is now the music",
+        "Think of the radio","Tidy up","Trust in the you of now","Turn it upside down","Twist the spine","Use an old idea",
+        "Use an unacceptable color","Use fewer notes","Use filters","Use 'unqualified' people","Water",
+        "What are you really thinking about just now? Incorporate","What is the reality of the situation?",
+        "What mistakes did you make last time?","What would your closest friend do?","What wouldn't you do?",
+        "Work at a different speed","You are an engineer","You can only make one dot at a time",
+        "You don't have to be ashamed of using your own ideas"
+      ],
+      "Random Assignment": [
+        "A short study of laughter","Listening faces","The beginning of a rain shower",
+        "A collage of sounds that prehistoric humans could have heard in their lifetime",
+        "Your best friend's best joke","A child memorizing","Bring a still image to life","Your mailperson's route",
+        "Parents waiting at the school gate","Someone learning French","Pancakes",
+        "An umarell (older person monitoring a building site, sometimes offering unsolicited advice)",
+        "Giving, asking for, getting directions","A race (of any kind)","Performative people in public space",
+        "A random bus line's terminus","A concentrated face","Someone in love","Teenagers on lunch break",
+        "Autumn in a nutshell","Prayer","A manicure","Whistling in the streets",
+        "A conversation about nothing in particular","Violence","A dreaming face",
+        "A dog waiting in front of a shop","People on their phones","Preparing tea","Watering plants","Calling a parent",
+        "Wind","A ghost","A child's music lesson","Moving house","An artist at work","Bread","A card game",
+        "Something miniscule","A meticulous activity","Owls","A teachers' tics","Flower arranging","A table scene",
+        "A ritual","Dictating a letter","Learning a new dance","Kissing","Builders","Cleaners","Flaneurs"
+      ],
+      "Montage": [
+        "Cut between gestures — let movement guide the edit","Hold the shot longer than you should — tension in duration",
+        "Interrupt a gesture before it completes — create a stutter","Cut to a watcher, not the watched — build a gaze structure",
+        "Break continuity — force a thought","Let sound contradict image — commentary, not harmony",
+        "Insert a word — use text as image","Edit language like rhythm — punctuation, pause, breath",
+        "Let asymmetry drive attention — don't balance the frame","Use silence as a structural element — not just absence",
+        "Float sound and image — resist forced synchrony","Cut with absence — let gaps do the work","Follow light instead of logic",
+        "Let shots melt together — dissolve rhythmically","Make editing feel like drifting — avoid conclusion",
+        "End before it resolves — leave room to echo","Repeat a shot until it hurts — or until it transforms",
+        "Break a word into sound — shatter language","Use the edit as interruption — don't let it settle",
+        "Cut like music — hard, abrupt, joyful, rude","Adjust the image size — how does scale affect attention?",
+        "Fix the frame — embrace stability and stillness","Let the frame search — embrace movement and instability",
+        "Compose a flat image — emphasize surface and alignment","Compose with depth — explore perspective and spatial layering",
+        "Explore continuous movement — flow, rhythm, duration","Interrupt movement — fracture, pause, displace",
+        "Seek harmony of color and tone — warm with warm, light with light",
+        "Use contrast of color and tone — cold against warm, light against dark",
+        "Connect shots through narration — voice builds logic","Connect shots through association — let intuition lead",
+        "Let image and sound create conflict — tension between what's seen and heard",
+        "Let image and sound create assonance — gentle alignment of senses","Explore undulating sound — rise and fall, breath and wave",
+        "Mix music and noise — do they blend or compete?","Mix music and text — harmony or friction?",
+        "Use synchronous text — voice within the frame","Use off-screen text — voice from elsewhere",
+        "Keep rhythm regular — predictability, stability","Disrupt rhythm — surprise, tension, variation",
+        "Separate the elements — sound, image, text in contrast","Weave the elements — sound, image, text in connection"
+      ],
+      "Mental Health": [
+        "You are important, but not 'that' important","Speak to yourself as if to a lover",
+        "Discomfort is not an emergency","Is this the first time?","Stop fixing, observe","Play a game",
+        "What if waiting was the answer?","Familar ≠ true","Uncertainty may be a door, not a wall","Count five sensations",
+        "Look at a child","Recite your pleasures","Shift from 'what if' to 'what is'",
+        "Say nothing, do nothing, observe","Change your posture","Let silence breathe","Exit the echo chamber",
+        "Don't do it, it's easy","Will this matter in two days?","Move before thinking","Take a walk",
+        "Make presence the goal, not the problem","Sit with the shit","Stop mid-sentence","Freeze frame",
+        "Say it once, then walk away","Reverse the roles","Listen, don't translate",
+        "Not a problem to solve, a paradox to navigate","Nothing is required of you in this moment",
+        "You don't need to know right now","The moment is temporary, the pattern less so",
+        "Instead of reaching out, reach in, or don't reach","Play with the zoom","Don't rush to fill the space",
+        "Breathe like it's over","What would a secure person do?",
+        "Instead of an answer, what do you actually need?","Try a different thing",
+        "Allow an easement, abandonment of stricture","Another person's storm is not your shelter",
+        "Connect with a friend","Do nothing for as long as possible"
+      ]
+    };
+    const tabs = document.getElementById('tabs');
+    const status = document.getElementById('status');
+    const cardText = document.getElementById('cardText');
+    const allWrap = document.getElementById('allWrap');
+    const allGrid = document.getElementById('allGrid');
+    let deckName=null, deck=[], shuffled=[], index=0;
+    function makeTabs(){
+      tabs.innerHTML='';
+      Object.keys(decks).forEach(name=>{
+        const b=document.createElement('button'); b.className='tab'; b.textContent=name;
+        b.addEventListener('click',()=>switchDeck(name,b)); tabs.appendChild(b);
+      });
+    }
+    function switchDeck(name, btn){
+      deckName=name; deck=decks[name].slice(); shuffled=shuffle(deck.slice()); index=0;
+      Array.from(tabs.children).forEach(x=>x.classList.remove('active')); btn.classList.add('active');
+      cardText.textContent='Deck: '+deckName+'. Press Space or Draw.';
+      status.textContent=`0 / ${deck.length} drawn.`; allWrap.style.display='none'; allGrid.innerHTML='';
+    }
+    function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+    function draw(){ if(!deckName){ cardText.textContent='Pick a deck first.'; return; }
+      if(index>=shuffled.length){ shuffled=shuffle(deck.slice()); index=0; }
+      cardText.textContent=shuffled[index]; index++;
+      status.textContent=`${index % deck.length || deck.length} / ${deck.length} drawn.`;
+    }
+    function reshuffle(){ if(!deckName) return; shuffled=shuffle(deck.slice()); index=0;
+      cardText.textContent='Shuffled. Draw when ready.'; status.textContent=`0 / ${deck.length} drawn.`; }
+    function seeAll(){ if(!deckName){ cardText.textContent='Pick a deck first.'; return; }
+      if(allWrap.style.display==='none'){ allWrap.style.display='block'; allGrid.innerHTML=deck.map(t=>`<div class="it">${t}</div>`).join(''); }
+      else { allWrap.style.display='none'; allGrid.innerHTML=''; } }
+    document.getElementById('draw').addEventListener('click',draw);
+    document.getElementById('reshuffle').addEventListener('click',reshuffle);
+    document.getElementById('seeAll').addEventListener('click',seeAll);
+    document.getElementById('print').addEventListener('click',()=>window.print());
+    window.addEventListener('keydown',(e)=>{ if(e.code==='Space'){ e.preventDefault(); draw(); } if(e.key==='r'||e.key==='R'){ reshuffle(); } if(e.key==='a'||e.key==='A'){ seeAll(); } });
+    makeTabs();
+  </script>
+</body>
+</html>
